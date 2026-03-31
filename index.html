@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>いろいろAI掲示板</title>
+<style>
+  :root {
+    --bg: #f5f3ee; --surface: #ffffff; --border: #d8d3c8; --border-light: #ece9e2;
+    --text: #1a1814; --text-sub: #7a7468;
+    --accent: #3d6b4f; --accent-light: #e8f0eb;
+    --danger: #b84040; --danger-light: #fdf0f0;
+    --notice: #c47c2b; --notice-light: #fffdf5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'BIZ UDGothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
+  header { background: var(--accent); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 16px; font-weight: bold; letter-spacing: .05em; }
+  header span { font-size: 11px; opacity: .75; }
+  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+
+  .admin-bar { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--danger); flex-wrap: wrap; }
+  .admin-bar input[type=password] { font-family: inherit; font-size: 12px; border: 1px solid #e8c0c0; border-radius: 4px; padding: 4px 8px; background: #fff; outline: none; width: 140px; }
+  .admin-bar button { background: var(--danger); color: #fff; border: none; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .admin-bar .ml { margin-left: auto; }
+
+  .post-form { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
+  .post-form h2 { font-size: 13px; font-weight: bold; color: var(--text-sub); margin-bottom: 10px; }
+  .form-row { display: flex; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  input[type=text], input[type=password], textarea { font-family: inherit; font-size: 13px; border: 1px solid var(--border); border-radius: 4px; padding: 7px 10px; background: var(--bg); color: var(--text); outline: none; transition: border-color .15s; }
+  input[type=text]:focus, input[type=password]:focus, textarea:focus { border-color: var(--accent); }
+  .f-name { flex: 1; min-width: 120px; }
+  .f-kw { width: 180px; }
+  .kw-wrap { display: flex; flex-direction: column; align-items: flex-end; }
+  .kw-wrap .f-kw { width: 180px; }
+  .kw-wrap .form-hint { margin-bottom: 0; margin-top: 3px; }
+  .post-form textarea { width: 100%; resize: vertical; min-height: 90px; }
+  .form-hint { font-size: 10px; color: var(--text-sub); margin-bottom: 8px; }
+  .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .submit-btn { background: var(--accent); color: #fff; border: none; border-radius: 4px; padding: 8px 24px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+  .submit-btn:hover { opacity: .85; }
+  .submit-btn:disabled { opacity: .5; cursor: default; }
+  .error-msg { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 4px; padding: 6px 10px; font-size: 12px; color: var(--danger); margin-bottom: 8px; }
+
+  .section-title { font-size: 11px; font-weight: bold; color: var(--text-sub); letter-spacing: .1em; padding: 4px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .post { background: var(--surface); border: 1px solid var(--border-light); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; position: relative; }
+  .post.notice { border-left: 3px solid var(--notice); background: var(--notice-light); }
+  .post-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
+  .post-num { font-size: 11px; color: var(--text-sub); }
+  .post-name { font-weight: bold; font-size: 12px; }
+  .notice-badge { font-size: 10px; background: var(--notice); color: #fff; border-radius: 3px; padding: 1px 5px; margin-left: 2px; }
+  .post-date { font-size: 11px; color: var(--text-sub); margin-left: auto; }
+  .post-body { font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-all; }
+  .post-del { position: absolute; top: 8px; right: 8px; font-size: 10px; color: var(--danger); background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 3px; padding: 1px 6px; cursor: pointer; display: none; font-family: inherit; }
+  .admin-mode .post-del { display: block; }
+  .loading { text-align: center; padding: 24px; color: var(--text-sub); font-size: 13px; }
+  .admin-link { font-size: 11px; color: #ccc; cursor: pointer; display: block; text-align: right; margin-top: 12px; }
+
+  @media (max-width: 480px) {
+    .post-date { margin-left: 0; width: 100%; }
+    .f-kw { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>いろいろAI掲示板</h1>
+</header>
+<div class="container">
+
+  <div class="admin-bar" id="loginBar" style="display:none">
+    🔑 管理者ログイン
+    <input type="password" id="adminPw" placeholder="パスワード" onkeydown="if(event.key==='Enter')loginAdmin()">
+    <button onclick="loginAdmin()">ログイン</button>
+    <button onclick="document.getElementById('loginBar').style.display='none'" style="background:var(--text-sub)">✕</button>
+  </div>
+  <div class="admin-bar" id="adminBar" style="display:none">
+    🔑 管理者モード中（各投稿に削除ボタンが表示されています）
+    <button class="ml" onclick="exitAdmin()">解除</button>
+  </div>
+
+  <div class="post-form">
+    <div id="formError"></div>
+    <div class="form-row">
+      <input type="text" class="f-name" id="pName" placeholder="名前（省略可）" maxlength="20">
+      <div class="kw-wrap">
+        <input type="text" class="f-kw" id="pKw" placeholder="合言葉を入力" maxlength="20">
+        <div class="form-hint">合言葉：いろいろ</div>
+      </div>
+    </div>
+    <textarea id="pBody" placeholder="本文を入力してください（最大1000文字）" maxlength="1000"></textarea>
+    <div class="form-actions">
+      <span style="font-size:11px;color:var(--text-sub)" id="charCount">0 / 1000</span>
+      <button class="submit-btn" id="submitBtn" onclick="submitPost()">投稿する</button>
+    </div>
+  </div>
+
+  <div class="section-title">投稿一覧</div>
+  <div id="postList"><div class="loading">読み込み中…</div></div>
+  <span class="admin-link" onclick="toggleLogin()">管理者ログイン</span>
+
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, collection, addDoc, deleteDoc, doc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCeo2fiSxAFtDYYdhyEHZlx1025jUH9Tlc",
+  authDomain: "iroiroai-bbs.firebaseapp.com",
+  projectId: "iroiroai-bbs",
+  storageBucket: "iroiroai-bbs.firebasestorage.app",
+  messagingSenderId: "509363065139",
+  appId: "1:509363065139:web:061693ed6e0c6e379bee46"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+const KEYWORD = "いろいろ";
+const ADMIN_PW = "iroiroai665"; // ★必ず自分のパスワードに変更してください
+let isAdmin = false;
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function p2(n){ return String(n).padStart(2,"0"); }
+function fmtDate(ts){
+  if(!ts) return "…";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  return `${d.getFullYear()}/${p2(d.getMonth()+1)}/${p2(d.getDate())} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+}
+function showError(msg){ document.getElementById("formError").innerHTML = msg ? `<div class="error-msg">${esc(msg)}</div>` : ""; }
+function setLoading(on){ const b=document.getElementById("submitBtn"); b.disabled=on; b.textContent=on?"送信中…":"投稿する"; }
+
+// 文字数カウント
+document.getElementById("pBody").addEventListener("input", function(){
+  document.getElementById("charCount").textContent = `${this.value.length} / 1000`;
+});
+
+// リアルタイム表示（新しい順）
+const q = query(collection(db,"posts"), orderBy("createdAt","desc"));
+onSnapshot(q, snap => {
+  const el = document.getElementById("postList");
+  if(snap.empty){
+    el.innerHTML = '<div class="loading">まだ投稿がありません。最初の投稿をお待ちしています！</div>';
+    return;
+  }
+  el.innerHTML = snap.docs.map((d, i) => {
+    const p = d.data();
+    return `<div class="post ${p.isNotice?"notice":""} ${isAdmin?"admin-mode":""}">
+      <div class="post-header">
+        <span class="post-num">${snap.docs.length - i}</span>
+        <span class="post-name">${esc(p.name||"名無しさん")}${p.isNotice?'<span class="notice-badge">お知らせ</span>':''}</span>
+        <span class="post-date">${fmtDate(p.createdAt)}</span>
+      </div>
+      <div class="post-body">${esc(p.body)}</div>
+      <button class="post-del" onclick="window.delPost('${d.id}')">削除</button>
+    </div>`;
+  }).join("");
+});
+
+// 投稿
+window.submitPost = async function(){
+  showError("");
+  const body = document.getElementById("pBody").value.trim();
+  const kw   = document.getElementById("pKw").value.trim();
+  if(!body){ showError("本文を入力してください"); return; }
+  if(!isAdmin && kw !== KEYWORD){ showError("合言葉が違います（ひらがな4文字で入力してください）"); return; }
+  const name = document.getElementById("pName").value.trim() || "名無しさん";
+  setLoading(true);
+  try {
+    await addDoc(collection(db,"posts"), {
+      name, body,
+      createdAt: serverTimestamp(),
+      isNotice: isAdmin
+    });
+    document.getElementById("pBody").value = "";
+    document.getElementById("pKw").value = "";
+    document.getElementById("charCount").textContent = "0 / 1000";
+  } catch(e){ showError("投稿に失敗しました: " + e.message); }
+  setLoading(false);
+};
+
+// 削除
+window.delPost = async function(id){
+  if(!confirm("この投稿を削除しますか？")) return;
+  try { await deleteDoc(doc(db,"posts",id)); }
+  catch(e){ alert("削除失敗: " + e.message); }
+};
+
+// 管理者
+window.toggleLogin = function(){
+  const b = document.getElementById("loginBar");
+  b.style.display = b.style.display==="none" ? "flex" : "none";
+  if(b.style.display==="flex") document.getElementById("adminPw").focus();
+};
+window.loginAdmin = function(){
+  if(document.getElementById("adminPw").value === ADMIN_PW){
+    isAdmin = true;
+    document.getElementById("adminPw").value = "";
+    document.getElementById("loginBar").style.display = "none";
+    document.getElementById("adminBar").style.display = "flex";
+    document.querySelectorAll(".post").forEach(el => el.classList.add("admin-mode"));
+  } else { alert("パスワードが違います"); }
+};
+window.exitAdmin = function(){
+  isAdmin = false;
+  document.getElementById("adminBar").style.display = "none";
+  document.querySelectorAll(".post").forEach(el => el.classList.remove("admin-mode"));
+};
+</script>
+</body>
+</html>
