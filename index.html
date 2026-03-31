@@ -13,15 +13,14 @@
     --notice: #c47c2b; --notice-light: #fffdf5;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'BIZ UDGothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif; background: var(--bg); color: var(--text); font-size: 14px; line-height: 1.6; }
-  header { background: var(--accent); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
-  header h1 { font-size: 16px; font-weight: bold; letter-spacing: .05em; }
-  header span { font-size: 11px; opacity: .75; }
-  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+  body { font-family: 'BIZ UDGothic','Hiragino Kaku Gothic ProN',Meiryo,sans-serif; background: var(--bg); color: var(--text); font-size: 16px; line-height: 1.7; }
+  header { background: var(--accent); color: #fff; padding: 14px 18px; position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; }
+  header h1 { font-size: 20px; font-weight: bold; letter-spacing: .05em; }
+    .container { max-width: 680px; margin: 0 auto; padding: 12px; }
 
-  .admin-bar { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; color: var(--danger); flex-wrap: wrap; }
-  .admin-bar input[type=password] { font-family: inherit; font-size: 12px; border: 1px solid #e8c0c0; border-radius: 4px; padding: 4px 8px; background: #fff; outline: none; width: 140px; }
-  .admin-bar button { background: var(--danger); color: #fff; border: none; border-radius: 4px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit; }
+  .admin-bar { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 6px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 14px; color: var(--danger); flex-wrap: wrap; }
+  .admin-bar input[type=password] { font-family: inherit; font-size: 14px; border: 1px solid #e8c0c0; border-radius: 4px; padding: 4px 8px; background: #fff; outline: none; width: 140px; }
+  .admin-bar button { background: var(--danger); color: #fff; border: none; border-radius: 4px; padding: 4px 12px; font-size: 14px; cursor: pointer; font-family: inherit; }
   .admin-bar .ml { margin-left: auto; }
 
   .post-form { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; margin-bottom: 16px; }
@@ -34,27 +33,25 @@
   .kw-wrap { display: flex; flex-direction: column; align-items: flex-end; }
   .kw-wrap .f-kw { width: 180px; }
   .kw-wrap .form-hint { margin-bottom: 0; margin-top: 3px; }
-  .post-form textarea { width: 100%; resize: vertical; min-height: 90px; }
-  .form-hint { font-size: 10px; color: var(--text-sub); margin-bottom: 8px; }
+  .post-form textarea { width: 100%; resize: vertical; min-height: 100px; }
+  .form-hint { font-size: 12px; color: var(--text-sub); margin-bottom: 8px; }
   .form-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-  .submit-btn { background: var(--accent); color: #fff; border: none; border-radius: 4px; padding: 8px 24px; font-size: 13px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity .15s; }
+  .submit-btn { background: var(--accent); color: #fff; border: none; border-radius: 4px; padding: 9px 28px; font-size: 15px; font-weight: bold; cursor: pointer; font-family: inherit; transition: opacity .15s; }
   .submit-btn:hover { opacity: .85; }
   .submit-btn:disabled { opacity: .5; cursor: default; }
-  .error-msg { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 4px; padding: 6px 10px; font-size: 12px; color: var(--danger); margin-bottom: 8px; }
+  .error-msg { background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 4px; padding: 7px 12px; font-size: 14px; color: var(--danger); margin-bottom: 8px; }
 
-  .section-title { font-size: 11px; font-weight: bold; color: var(--text-sub); letter-spacing: .1em; padding: 4px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
+  .section-title { font-size: 13px; font-weight: bold; color: var(--text-sub); letter-spacing: .1em; padding: 4px 0 8px; border-bottom: 1px solid var(--border); margin-bottom: 10px; }
   .post { background: var(--surface); border: 1px solid var(--border-light); border-radius: 6px; padding: 10px 12px; margin-bottom: 8px; position: relative; }
-  .post.notice { border-left: 3px solid var(--notice); background: var(--notice-light); }
   .post-header { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; flex-wrap: wrap; }
-  .post-num { font-size: 11px; color: var(--text-sub); }
-  .post-name { font-weight: bold; font-size: 12px; }
-  .notice-badge { font-size: 10px; background: var(--notice); color: #fff; border-radius: 3px; padding: 1px 5px; margin-left: 2px; }
-  .post-date { font-size: 11px; color: var(--text-sub); margin-left: auto; }
-  .post-body { font-size: 13px; line-height: 1.75; white-space: pre-wrap; word-break: break-all; }
-  .post-del { position: absolute; top: 8px; right: 8px; font-size: 10px; color: var(--danger); background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 3px; padding: 1px 6px; cursor: pointer; display: none; font-family: inherit; }
+  .post-num { font-size: 13px; color: var(--text-sub); }
+  .post-name { font-weight: bold; font-size: 14px; }
+  .post-date { font-size: 13px; color: var(--text-sub); margin-left: auto; }
+  .post-body { font-size: 15px; line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
+  .post-del { position: absolute; top: 10px; right: 10px; font-size: 12px; color: var(--danger); background: var(--danger-light); border: 1px solid #e8c0c0; border-radius: 3px; padding: 1px 6px; cursor: pointer; display: none; font-family: inherit; }
   .admin-mode .post-del { display: block; }
-  .loading { text-align: center; padding: 24px; color: var(--text-sub); font-size: 13px; }
-  .admin-link { font-size: 11px; color: #ccc; cursor: pointer; display: block; text-align: right; margin-top: 12px; }
+  .loading { text-align: center; padding: 24px; color: var(--text-sub); font-size: 15px; }
+  .admin-link { font-size: 12px; color: #ccc; cursor: pointer; display: block; text-align: right; margin-top: 12px; }
 
   @media (max-width: 480px) {
     .post-date { margin-left: 0; width: 100%; }
@@ -118,7 +115,7 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const KEYWORD = "いろいろ";
-const ADMIN_PW = "iroiroai665"; // ★必ず自分のパスワードに変更してください
+const ADMIN_PW = "admin1234"; // ★必ず自分のパスワードに変更してください
 let isAdmin = false;
 
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
@@ -146,10 +143,10 @@ onSnapshot(q, snap => {
   }
   el.innerHTML = snap.docs.map((d, i) => {
     const p = d.data();
-    return `<div class="post ${p.isNotice?"notice":""} ${isAdmin?"admin-mode":""}">
+    return `<div class="post ${isAdmin?"admin-mode":""}">
       <div class="post-header">
         <span class="post-num">${snap.docs.length - i}</span>
-        <span class="post-name">${esc(p.name||"名無しさん")}${p.isNotice?'<span class="notice-badge">お知らせ</span>':''}</span>
+        <span class="post-name">${esc(p.name||"名無しさん")}</span>
         <span class="post-date">${fmtDate(p.createdAt)}</span>
       </div>
       <div class="post-body">${esc(p.body)}</div>
@@ -171,7 +168,6 @@ window.submitPost = async function(){
     await addDoc(collection(db,"posts"), {
       name, body,
       createdAt: serverTimestamp(),
-      isNotice: isAdmin
     });
     document.getElementById("pBody").value = "";
     document.getElementById("pKw").value = "";
